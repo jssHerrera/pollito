@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Este pollito olvidó su ropita 🐥</title>
+    <meta name="description" content="Tiene frío... ¿lo ayudas a vestirse? 🎄" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Este pollito olvidó su ropita 🐥" />
+    <meta property="og:description" content="Tiene frío... ¿lo ayudas a vestirse? 🎄" />
+    <meta name="theme-color" content="#1d2b5e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐥</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas class="nieve" aria-hidden="true"></canvas>
+
+    <main>
+      <h1>¡Feliz Navidad! 🎄</h1>
+      <p class="globo" aria-live="polite"></p>
+
+      <div class="escenario">
+        <svg
+          id="escena"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 30 440 480"
+          role="img"
+          aria-label="Un pollito en la nieve junto a un arbolito de Navidad"
+        >
+          <ellipse cx="220" cy="478" rx="215" ry="30" fill="#ffffff" />
+          <ellipse cx="220" cy="484" rx="170" ry="18" fill="#dbe8fb" />
+
+          <g id="arbol" stroke="#12402f" stroke-width="7" stroke-linejoin="round">
+            <rect x="346" y="418" width="28" height="48" fill="#7a4a2b" />
+            <path d="M360,265 L436,425 Q360,447 284,425Z" fill="#1f7a55" />
+            <path d="M360,195 L422,335 Q360,355 298,335Z" fill="#26906a" />
+            <path d="M360,130 L406,245 Q360,262 314,245Z" fill="#2fa57a" />
+            <g id="luces" stroke="none"></g>
+            <path
+              id="estrella"
+              d="M360,96 L369,116 L391,118 L374,132 L380,154 L360,142 L340,154 L346,132 L329,118 L351,116Z"
+              fill="#8b93a8"
+              stroke-width="5"
+            />
+          </g>
+
+          <g id="pollito" transform="translate(0 8)">
+            <g class="baile">
+              <g class="tembleque">
+                <g id="capa-espalda"></g>
+                <g class="patitas" stroke="#e07b1a" stroke-width="10" stroke-linecap="round" fill="none">
+                  <path d="M165,405 V456 M165,456 L143,466 M165,456 L165,469 M165,456 L187,466" />
+                  <path d="M235,405 V456 M235,456 L213,466 M235,456 L235,469 M235,456 L257,466" />
+                </g>
+                <g id="capa-medias"></g>
+                <g id="capa-botas"></g>
+
+                <g class="cuerpo">
+                  <path
+                    d="M200,166 C186,150 178,140 184,126 C194,130 199,138 201,146 C203,130 211,118 224,116 C226,132 217,150 200,166Z"
+                    fill="#ffd84d"
+                    stroke="#6b3d12"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                  />
+                  <ellipse cx="200" cy="290" rx="125" ry="130" fill="#ffd84d" />
+                  <path
+                    d="M75,290 A125,130 0 0 0 325,290 A125,112 0 0 1 75,290Z"
+                    fill="#f5b92e"
+                  />
+                  <ellipse cx="200" cy="348" rx="68" ry="58" fill="#fff0b0" />
+                  <ellipse
+                    cx="200"
+                    cy="290"
+                    rx="125"
+                    ry="130"
+                    fill="none"
+                    stroke="#6b3d12"
+                    stroke-width="7"
+                  />
+                </g>
+                <g id="capa-sueter"></g>
+                <g fill="#ffcb36" stroke="#6b3d12" stroke-width="7" stroke-linejoin="round">
+                  <path class="ala ala-izq" d="M86,302 C50,306 36,346 50,380 C76,380 100,352 101,320Z" />
+                  <path class="ala ala-der" d="M314,302 C350,306 364,346 350,380 C324,380 300,352 299,320Z" />
+                </g>
+
+                <g class="cara">
+                  <g class="cachetes" fill="#ff7f8f">
+                    <ellipse cx="124" cy="278" rx="19" ry="12" />
+                    <ellipse cx="276" cy="278" rx="19" ry="12" />
+                  </g>
+                  <g class="ojos-abiertos">
+                    <circle cx="158" cy="248" r="15" fill="#3f1c0d" />
+                    <circle cx="242" cy="248" r="15" fill="#3f1c0d" />
+                    <g id="brillos" fill="#ffffff">
+                      <circle cx="153" cy="242" r="5.5" />
+                      <circle cx="237" cy="242" r="5.5" />
+                    </g>
+                  </g>
+                  <g class="ojos-felices" fill="none" stroke="#3f1c0d" stroke-width="8" stroke-linecap="round">
+                    <path d="M141,254 q17,-22 34,0" />
+                    <path d="M225,254 q17,-22 34,0" />
+                  </g>
+                  <g class="cejas-tristes" fill="none" stroke="#6b3d12" stroke-width="6" stroke-linecap="round">
+                    <path d="M142,224 L164,215" />
+                    <path d="M258,224 L236,215" />
+                  </g>
+                  <g stroke="#6b3d12" stroke-width="6" stroke-linejoin="round">
+                    <path class="pico-abajo" d="M183,274 Q200,304 217,274Z" fill="#e07b1a" />
+                    <path d="M176,272 Q200,246 224,272 Q200,284 176,272Z" fill="#ff9d2e" />
+                  </g>
+                </g>
+
+                <g id="capa-bufanda"></g>
+                <g id="capa-cara"></g>
+                <g id="capa-ojos"></g>
+                <g id="capa-orejas"></g>
+                <g id="capa-cabeza"></g>
+                <g id="capa-mano"></g>
+                <g class="nievecita" fill="#ffffff" stroke="#b9cdec" stroke-width="4">
+                  <path d="M137,186 Q146,160 168,166 Q182,146 203,156 Q224,146 236,166 Q258,162 264,187 Q248,198 232,186 Q216,200 200,187 Q180,199 166,186 Q150,197 137,186Z" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <g id="regalo" stroke="#5c1626" stroke-width="6" stroke-linejoin="round">
+            <rect x="22" y="412" width="84" height="70" rx="5" fill="#e23b57" />
+            <rect x="15" y="396" width="98" height="24" rx="5" fill="#f25a72" />
+            <rect x="55" y="396" width="18" height="86" fill="#ffe08a" />
+            <path
+              d="M64,396 C38,396 26,366 44,362 C58,360 64,382 64,396 C64,382 70,360 84,362 C102,366 90,396 64,396Z"
+              fill="#ffe08a"
+            />
+          </g>
+        </svg>
+        <button type="button" class="boton boton-regalo" id="btn-regalo" hidden>
+          Abre tu regalo 🎁
+        </button>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="boton" id="btn-nieve">Nieve ❄️</button>
+        <button type="button" class="boton" id="btn-foto">Foto 📸</button>
+        <button type="button" class="boton" id="btn-sonido" aria-pressed="true" aria-label="Sonido">🔊</button>
+      </div>
+      <div class="pestanas">
+        <button type="button" class="pestana" data-grupo="ropita">Ropita 👕</button>
+        <button type="button" class="pestana" data-grupo="disfraz">Disfraces 🎭</button>
+        <button type="button" class="pestana" data-grupo="navidad">Navidad 🎄</button>
+      </div>
+      <div class="ropero" role="group" aria-label="Ropita"></div>
+    </main>
+
+    <dialog id="carta" aria-labelledby="carta-titulo">
+      <!-- ====== Tu cartita: cámbiala aquí ====== -->
+      <h2 id="carta-titulo">Para mi pollito 🐥💛</h2>
+      <p>Sé que se te olvidan las cosas jaja, así que te lo dejo por escrito:</p>
+      <p>Eres una amiga increíble y me alegra mucho tenerte en mi vida. ¡Eso sí que no se te olvide!</p>
+      <p class="fuerte">¡Feliz Navidad! 🎄🐥</p>
+      <form method="dialog"><button class="boton">Guardar la cartita 💌</button></form>
+    </dialog>
+
+    <dialog id="foto" aria-labelledby="foto-titulo">
+      <h2 id="foto-titulo">¡Qué lindura de pollito! 📸</h2>
+      <img alt="Foto del pollito con la ropita que elegiste" />
+      <p>Mantén presionada la foto para guardarla.</p>
+      <div class="fila">
+        <button type="button" class="boton" id="btn-guardar">Compartir</button>
+        <form method="dialog"><button class="boton">Cerrar</button></form>
+      </div>
+    </dialog>
+
+    <script src="./ropa.js"></script>
+    <script src="./disfraces.js"></script>
+    <script src="./nieve.js"></script>
+    <script src="./script.js"></script>
+    <script src="./estrella.js"></script>
+  </body>
+</html>

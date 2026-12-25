@@ -1,0 +1,494 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --cafe: #3f1c0d;
+  margin: 0;
+  font-family: "Baloo 2", "Trebuchet MS", sans-serif;
+  color: #fff;
+  background: linear-gradient(#1d2b5e, #7d9be0) fixed;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.nieve {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Todo cabe en una pantalla: la escena ocupa el espacio que sobra */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 440px;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 10px 10px 14px;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(1.4rem, 7vw, 2.2rem);
+  line-height: 1.1;
+}
+.globo {
+  position: relative;
+  z-index: 4;
+  max-width: 100%;
+  padding: 5px 14px;
+  color: var(--cafe);
+  background: #fff;
+  border: 3px solid var(--cafe);
+  border-radius: 20px;
+  font-size: clamp(0.82rem, 4vw, 1.1rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.globo::after {
+  content: "";
+  position: absolute;
+  left: calc(45% - 7px);
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: solid var(--cafe);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.aparece {
+  animation: aparecer 0.35s ease-out;
+}
+@keyframes aparecer {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+}
+
+.escenario {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+#escena {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#pollito {
+  cursor: pointer;
+}
+
+/* ====== Botones ====== */
+.acciones,
+.fila {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.boton {
+  font: inherit;
+  font-weight: 700;
+  color: var(--cafe);
+  padding: 7px 16px;
+  background: #fff3c4;
+  border: 3px solid var(--cafe);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--cafe);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.boton:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.boton:focus-visible,
+.pestana:focus-visible,
+.percha:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.boton-regalo {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  width: max-content;
+  margin: 0 auto;
+  color: #fff;
+  background: #e23b57;
+  animation: saltito 1s ease-in-out infinite;
+}
+@keyframes saltito {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.pestanas {
+  display: flex;
+  gap: 2px;
+  margin-bottom: -8px; /* se pegan al ropero */
+}
+.pestana {
+  font: inherit;
+  font-size: clamp(0.8rem, 3.7vw, 0.98rem);
+  font-weight: 700;
+  color: #fff;
+  padding: 5px clamp(8px, 3vw, 16px);
+  background: transparent;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pestana[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.25);
+}
+.ropero {
+  display: grid;
+  grid-auto-flow: column;
+  /* Caben 5 y media: la que se asoma cortada avisa que hay más */
+  grid-auto-columns: calc((100% - 30px) / 5.5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.8) transparent;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+  padding: 7px;
+  background: rgb(255 255 255 / 0.25);
+  border-radius: 20px;
+}
+.percha {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 4px;
+  background: #fff;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: pan-x; /* de lado desliza el ropero; hacia arriba saca la prenda */
+}
+.percha svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.percha[aria-pressed="true"] {
+  background: #ffe9a8;
+  border-color: #f5b92e;
+}
+.percha[aria-pressed="true"] svg {
+  opacity: 0.45;
+}
+.fantasma {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  filter: drop-shadow(0 8px 6px rgb(0 0 0 / 0.3));
+}
+
+/* ====== Pollito ====== */
+.ojos-felices,
+.cejas-tristes,
+.nievecita,
+#regalo {
+  opacity: 0;
+}
+.con-botas .patitas,
+.con-medias .patitas,
+.con-medias .patita {
+  display: none;
+}
+.nievecita {
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.sin-gorro.con-frio .nievecita,
+.con-frio .cejas-tristes {
+  opacity: 1;
+}
+.cachetes {
+  opacity: var(--calor);
+  transition: opacity 0.5s;
+}
+.deseo .ojos-felices,
+.feliz .ojos-felices {
+  opacity: 1;
+}
+.deseo .ojos-abiertos,
+.deseo .cejas-tristes,
+.feliz .ojos-abiertos,
+.feliz .cejas-tristes {
+  opacity: 0;
+}
+.ojos-abiertos,
+.pico-abajo,
+.prenda {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ojos-abiertos {
+  animation: parpadear 4s infinite;
+}
+@keyframes parpadear {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.con-frio .tembleque {
+  animation: temblar 0.16s linear infinite;
+}
+@keyframes temblar {
+  25% {
+    transform: translateX(var(--frio));
+  }
+  75% {
+    transform: translateX(calc(var(--frio) * -1));
+  }
+}
+.pico-abajo {
+  transform-origin: top;
+}
+.con-frio .pico-abajo {
+  animation: castanear 0.2s linear infinite;
+}
+.feliz .pico-abajo {
+  animation: castanear 0.32s linear infinite;
+}
+@keyframes castanear {
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+.ala-izq {
+  transform-origin: 90px 310px;
+}
+.ala-der {
+  transform-origin: 310px 310px;
+}
+.feliz .ala-izq,
+.abrigado .ala-izq {
+  --giro: 38deg;
+  animation: aletear 0.3s ease-in-out infinite;
+}
+.feliz .ala-der,
+.abrigado .ala-der {
+  --giro: -38deg;
+  animation: aletear 0.3s ease-in-out infinite;
+}
+.abrigado:not(.feliz) :is(.ala-izq, .ala-der) {
+  animation-duration: 1.1s;
+}
+@keyframes aletear {
+  50% {
+    transform: rotate(var(--giro));
+  }
+}
+.baile {
+  transform-origin: 200px 470px;
+}
+.feliz .baile {
+  animation: brincar 0.45s ease-out infinite;
+}
+.abrigado:not(.feliz) .baile {
+  animation: bailar 1.1s ease-in-out infinite;
+}
+@keyframes brincar {
+  45% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes bailar {
+  25% {
+    transform: rotate(-3.5deg) translateY(-5px);
+  }
+  75% {
+    transform: rotate(3.5deg) translateY(-5px);
+  }
+}
+.prenda {
+  animation: ponerse 0.4s ease-out;
+}
+.percha .prenda,
+.fantasma .prenda {
+  animation: none;
+}
+@keyframes ponerse {
+  from {
+    transform: translateY(-30px) scale(1.25);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+
+/* ====== Arbolito y regalo ====== */
+.luces-prendidas #luces circle {
+  animation: titilar 1s ease-in-out infinite;
+}
+.luces-prendidas #estrella {
+  filter: drop-shadow(0 0 12px #ffe14d);
+}
+@keyframes titilar {
+  50% {
+    opacity: 0.35;
+  }
+}
+.con-regalo #regalo {
+  opacity: 1;
+  cursor: pointer;
+  animation: caer-regalo 0.8s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes caer-regalo {
+  from {
+    transform: translateY(-400px);
+  }
+}
+.flotante {
+  position: fixed;
+  z-index: 5;
+  font-size: 1.6rem;
+  opacity: 0;
+  pointer-events: none;
+  animation: flotar 1.6s ease-out;
+}
+@keyframes flotar {
+  from {
+    transform: scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-130px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* ====== Estrella fugaz ====== */
+.fugaz {
+  position: fixed;
+  z-index: 2;
+  left: -130px;
+  display: grid;
+  place-items: center;
+  width: 90px; /* más grande que la estrella, para que sea fácil atraparla */
+  height: 90px;
+  font-size: calc(2.3rem * var(--tam));
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px #ffe98a);
+  animation: cruzar 3.6s linear both;
+}
+.fugaz.tocable {
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+}
+.fugaz::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - 4px * var(--tam));
+  right: 50%;
+  width: calc(150px * var(--tam));
+  height: calc(8px * var(--tam));
+  border-radius: 99px;
+  background: linear-gradient(to right, transparent, #fff3b0);
+  transform: rotate(var(--angulo));
+  transform-origin: right center;
+  pointer-events: none;
+}
+@keyframes cruzar {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* ====== Cartita y foto ====== */
+dialog {
+  width: min(420px, 92vw);
+  max-height: 92vh;
+  padding: 22px 20px;
+  color: var(--cafe);
+  background: #fffaf0;
+  border: 4px solid var(--cafe);
+  border-radius: 20px;
+  font-size: 1.15rem;
+  text-align: center;
+}
+dialog[open] {
+  animation: aparecer 0.4s ease-out;
+}
+dialog::backdrop {
+  background: rgb(14 20 50 / 0.7);
+}
+dialog h2 {
+  font-size: 1.4rem;
+}
+dialog p {
+  margin: 12px 0;
+}
+.fuerte {
+  font-weight: 700;
+}
+#foto img {
+  display: block;
+  max-width: 100%;
+  max-height: 58vh;
+  margin: 10px auto 0;
+  border-radius: 8px;
+  -webkit-touch-callout: default;
+}
+#foto p {
+  font-size: 1rem;
+}
+
+/* Para quien prefiere menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* La estrella no cruza: se queda quieta un momento */
+  .fugaz.tocable {
+    left: 12%;
+  }
+}
