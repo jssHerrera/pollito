@@ -468,6 +468,21 @@ dialog p {
 .fuerte {
   font-weight: 700;
 }
+/* La carta es larga: se desplaza el texto y el botón queda siempre a la vista */
+#carta[open] {
+  display: flex;
+  flex-direction: column;
+}
+.carta-texto {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 8px 0 14px;
+  padding: 0 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  line-height: 1.5;
+}
 #foto img {
   display: block;
   max-width: 100%;

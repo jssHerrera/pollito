@@ -563,6 +563,53 @@ Object.assign(PRENDAS, {
   },
 });
 
+// ====== Disfraz de conejo: combina con las orejitas de ropa.js ======
+const COLORES_CONEJO = [["#ffffff", "#ffb3cf"], ["#c9a07a", "#ffe3c4"], ["#ffb3cf", "#ffffff"], ["#a9b4cc", "#ffffff"]];
+
+Object.assign(PRENDAS, {
+  trajeconejo: {
+    nombre: "Traje de conejo",
+    capa: "sueter",
+    frase: "¡Qué peludito! ¿Siempre fui así? 🐰",
+    colores: COLORES_CONEJO,
+    dibujo: `
+      <path class="c1" d="${CUERPO}"/>
+      <path class="c2" d="M150,352 Q200,362 250,352 C262,384 236,410 200,410 C164,410 138,384 150,352Z" stroke="none"/>
+      <path class="c1" d="M78,322 Q90,316 100,328 Q114,322 124,335 Q138,329 149,340 Q162,334 174,343 Q187,336 200,344 Q213,336 226,343 Q238,334 251,340 Q262,329 276,335 Q286,322 300,328 Q310,316 322,322 Q332,336 318,344 Q308,356 294,350 Q284,362 270,356 Q258,367 244,360 Q232,370 220,362 Q210,371 200,363 Q190,371 180,362 Q168,370 156,360 Q142,367 130,356 Q116,362 106,350 Q92,356 82,344 Q68,336 78,322Z"/>`,
+  },
+  patitasconejo: {
+    nombre: "Patitas de conejo",
+    capa: "botas",
+    frase: "¡Salto, salto! ¿A dónde iba? 🐾",
+    colores: COLORES_CONEJO,
+    dibujo: espejo(`
+      <path class="c1" d="M150,408 H180 V446 C194,456 192,476 176,476 H122 C102,476 102,450 124,446 Q142,444 150,434Z"/>
+      <g class="c2" stroke="none"><ellipse cx="146" cy="464" rx="13" ry="7"/><circle cx="121" cy="462" r="4.5"/><circle cx="128" cy="454" r="4.5"/><circle cx="139" cy="451" r="4.5"/></g>`),
+  },
+  dientitos: {
+    nombre: "Dientitos y bigotes",
+    capa: "cara",
+    frase: "¡Ñam ñam! ¿Los pollitos tienen dientes? 🦷",
+    colores: [["#ffffff", "#ff8fb8"], ["#ffffff", "#8a4f2d"], ["#ffffff", "#e23b57"], ["#ffffff", "#5a6480"]],
+    dibujo: `
+      <path d="M150,284 L104,278 M150,294 L102,298 M154,304 L110,316 M250,284 L296,278 M250,294 L298,298 M246,304 L290,316" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path class="c1" d="M186,288 H214 V308 Q214,314 208,314 H192 Q186,314 186,308Z" stroke-width="5"/>
+      <path d="M200,288 V313" fill="none" stroke-width="4"/>
+      <path class="c2" d="M200,272 C186,264 186,252 200,254 C214,252 214,264 200,272Z" stroke-width="4"/>`,
+  },
+  zanahoria: {
+    nombre: "Zanahoria",
+    capa: "mano",
+    frase: "¡Mi merienda! ¿Ya la mordí? 🥕",
+    colores: [["#ff8a3d", "#5aa469"], ["#b48cf2", "#5aa469"], ["#ffd23f", "#2f9e6e"], ["#ff6b5e", "#a6e07a"]],
+    dibujo: `
+      <g transform="rotate(18 352 360)">
+      <path class="c2" d="M350,308 C326,298 318,274 326,264 C340,268 346,280 348,292 C342,270 346,250 354,244 C364,252 366,272 360,292 C364,278 374,268 386,266 C390,280 378,300 358,308Z"/>
+      <path class="c1" d="M326,320 C326,300 380,300 380,320 C380,356 366,402 353,420 C340,402 326,356 326,320Z"/>
+      <path d="M328,336 H346 M378,352 H362 M334,370 H348" fill="none" stroke-width="4" stroke-linecap="round"/></g>`,
+  },
+});
+
 // ====== Pestañas del ropero: qué hay en cada una y en qué orden ======
 const GRUPOS = {
   ropita: [
@@ -570,8 +617,9 @@ const GRUPOS = {
     "oscuros", "globito", "boina", "panuelo", "audifonos", "botas", "florcita", "flores", "impermeable", "lentes", "mono",
   ],
   disfraz: [
+    "conejo", "trajeconejo", "patitasconejo", "dientitos", "zanahoria",
     "antifaz", "relampago", "inventor", "delantal", "perrito", "huesito",
-    "corona", "conejo", "capa", "varita", "mago", "astronauta", "ranita", "pirata", "parche", "tutu", "alitas",
+    "corona", "capa", "varita", "mago", "astronauta", "ranita", "pirata", "parche", "tutu", "alitas",
     "unicornio", "dino", "osito", "gatito", "antenas", "abeja", "vaquero", "chef", "bigote", "esmoquin", "microfono",
     "murcielago", "hawaiano", "flotador", "aletas",
   ],
